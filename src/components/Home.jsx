@@ -19,116 +19,118 @@ const features = [
 
 export default function Home({ onOpenDashboard }) {
   return (
-    <div className="landing min-h-screen">
-      <header className="site-nav">
-        <a className="brand" href="#top" aria-label="PocketFlow home">
-          <span className="brand-mark">p</span><span>Pocket<span className="brand-light">Flow</span></span>
+    <div className="min-h-screen overflow-hidden bg-canvas text-ink">
+      <header className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-5 md:px-6">
+        <a className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight" href="#top" aria-label="PocketFlow home">
+          <span className="grid h-8 w-8 place-items-center rounded-xl rounded-bl-sm bg-gradient-to-br from-accent to-blue font-serif text-xl font-bold italic text-white shadow-sm">p</span>
+          <span>Pocket<span className="font-normal text-muted">Flow</span></span>
         </a>
-        <nav className="nav-links" aria-label="Main navigation">
-          <a href="#features">Features</a><a href="#how-it-works">How it works</a>
+        <nav className="hidden items-center gap-1 text-sm text-muted md:flex" aria-label="Main navigation">
+          <a className="rounded-full px-4 py-2 transition hover:bg-white hover:text-accent-dark" href="#features">Features</a>
+          <a className="rounded-full px-4 py-2 transition hover:bg-white hover:text-accent-dark" href="#how-it-works">How it works</a>
         </nav>
-        <button className="button button-dark nav-cta" onClick={onOpenDashboard}>Open dashboard <span aria-hidden="true">↗</span></button>
+        <button className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-2.5 text-[10px] font-semibold text-white transition hover:-translate-y-0.5 md:px-4 md:text-xs" onClick={onOpenDashboard}>Open dashboard <span aria-hidden="true">↗</span></button>
       </header>
 
       <main id="top">
-        <section className="hero-section">
-          <div className="hero-copy">
-            <div className="eyebrow"><span className="eyebrow-dot" /> A little more clarity, every day</div>
-            <h1>Your money,<br />a little more <em>in flow.</em></h1>
-            <p className="hero-subtitle">A refreshingly simple way to understand your spending, make a plan, and feel good about where you’re headed.</p>
-            <div className="hero-actions">
-              <button className="button button-green" onClick={onOpenDashboard}>Get started — it’s free <span aria-hidden="true">→</span></button>
-              <a className="text-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
+        <section className="mx-auto grid min-h-[530px] w-full max-w-6xl grid-cols-1 items-center gap-2 px-5 py-10 md:grid-cols-2 md:gap-8 md:px-6">
+          <div className="relative z-10 pb-5">
+            <div className="flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[.15em] text-accent-dark"><span className="h-2 w-2 rounded-full bg-accent ring-4 ring-emerald-100" /> A little more clarity, every day</div>
+            <h1 className="mb-5 mt-5 text-[clamp(3.4rem,14vw,5.25rem)] font-semibold leading-[.99] tracking-[-.065em] md:mt-6 md:text-[clamp(3.5rem,6vw,5.25rem)]">Your money,<br />a little more <em className="not-italic text-accent-dark">in flow.</em></h1>
+            <p className="mb-7 max-w-md text-sm leading-7 text-muted md:text-base">A refreshingly simple way to understand your spending, make a plan, and feel good about where you’re headed.</p>
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
+              <button className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-accent px-5 py-3.5 text-xs font-semibold text-white shadow-md shadow-emerald-900/10 transition hover:-translate-y-0.5 hover:bg-accent-dark sm:w-auto" onClick={onOpenDashboard}>Get started — it’s free <span aria-hidden="true">→</span></button>
+              <a className="text-xs font-semibold text-slate-600 transition hover:text-accent-dark" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
             </div>
-            <div className="hero-trust"><span className="trust-icon">✓</span> No sign-up. Your data stays on your device.</div>
+            <div className="mt-6 flex items-center gap-2 text-xs text-muted"><span className="grid h-5 w-5 place-items-center rounded-full bg-soft-green text-xs font-bold text-accent-dark">✓</span> No sign-up. Your data stays on your device.</div>
           </div>
-          <div className="hero-visual" aria-label="Illustrative dashboard preview, not personal data">
-            <div className="preview-glow" />
-            <div className="preview-card">
-              <div className="preview-top">
-                <div><div className="preview-kicker">YOUR SNAPSHOT <span>·</span> NOV 2026</div><h2>A good month<br />is taking shape.</h2></div>
-                <div className="preview-badge">✦ Looking steady</div>
+          <div className="relative flex min-h-0 items-center justify-center px-2 py-8 md:min-h-[500px] md:px-0 md:py-0" aria-label="Illustrative dashboard preview, not personal data">
+            <div className="absolute h-4/5 w-[95%] rounded-full bg-sky-100/70 md:h-96 md:w-96" />
+            <div className="relative z-10 w-full max-w-lg rounded-2xl border border-line bg-white p-4 shadow-xl shadow-slate-900/10 md:rotate-1 md:p-6">
+              <div className="flex items-start justify-between">
+                <div><div className="text-[9px] font-bold tracking-[.13em] text-slate-400">YOUR SNAPSHOT <span className="px-1 text-accent">·</span> NOV 2026</div><h2 className="mb-0 mt-2.5 text-2xl font-semibold leading-tight tracking-tight">A good month<br />is taking shape.</h2></div>
+                <div className="mt-1 rounded-full bg-soft-green px-2 py-1.5 text-[8px] font-semibold text-accent-dark md:px-3 md:py-2 md:text-[9px]">✦ Looking steady</div>
               </div>
-              <div className="preview-stats">
-                <div><span>Money in</span><strong>$4,250</strong><small>↑ steady this month</small></div>
-                <div><span>Money out</span><strong>$2,186</strong><small>of $3,000 planned</small></div>
+              <div className="grid grid-cols-2 gap-2 py-5 md:gap-3">
+                <div className="grid gap-1 rounded-xl bg-slate-50 p-2.5 md:p-3"><span className="text-[9px] text-muted">Money in</span><strong className="text-xl font-semibold">$4,250</strong><small className="text-[8px] text-accent-dark">↑ steady this month</small></div>
+                <div className="grid gap-1 rounded-xl bg-slate-50 p-2.5 md:p-3"><span className="text-[9px] text-muted">Money out</span><strong className="text-xl font-semibold">$2,186</strong><small className="text-[8px] text-accent-dark">of $3,000 planned</small></div>
               </div>
-              <div className="preview-chart">
-                <div className="chart-label"><span>Your spending rhythm</span><span>Nov</span></div>
-                <div className="chart-bars" aria-hidden="true">{[35, 54, 43, 72, 48, 63, 42, 84, 55, 69, 45, 59, 78, 50, 67, 39, 61, 75, 44, 58, 86, 54, 71, 48].map((height, i) => <i key={i} style={{ height: `${height}%` }} />)}</div>
-                <div className="chart-axis"><span>Nov 1</span><span>Nov 15</span><span>Nov 30</span></div>
+              <div className="rounded-xl bg-slate-50 p-3">
+                <div className="flex justify-between text-[9px] font-semibold text-slate-600"><span>Your spending rhythm</span><span className="font-normal text-slate-400">Nov</span></div>
+                <div className="flex h-14 items-end justify-between gap-1 border-b border-line px-1 pb-1 pt-2" aria-hidden="true">{[35,54,43,72,48,63,42,84,55,69,45,59,78,50,67,39,61,75,44,58,86,54,71,48].map((height, i) => <i key={i} className={`block min-h-1 flex-1 rounded-t-sm ${i % 4 === 0 ? "bg-emerald-200" : i % 5 === 2 ? "bg-blue-400" : "bg-accent/70"}`} style={{ height: `${height}%` }} />)}</div>
+                <div className="mt-1 flex justify-between text-[8px] text-slate-400"><span>Nov 1</span><span>Nov 15</span><span>Nov 30</span></div>
               </div>
-              <div className="preview-activity">
-                <div className="preview-activity-title">RECENT ACTIVITY <span>Just a preview</span></div>
-                {previewRows.map((row) => <div className="preview-row" key={row.name}><span className={`mini-icon ${row.tone}`}>{row.icon}</span><div className="preview-row-label"><strong>{row.name}</strong><small>{row.category}</small></div><b className={row.amount.startsWith("+") ? "income" : ""}>{row.amount}</b></div>)}
+              <div className="mt-4">
+                <div className="flex justify-between border-b border-line pb-2 text-[8px] font-bold tracking-widest text-slate-500">RECENT ACTIVITY <span className="font-normal normal-case tracking-normal text-slate-400">Just a preview</span></div>
+                {previewRows.map((row) => <div className="flex items-center gap-2 border-b border-slate-100 py-2" key={row.name}><span className={`grid h-7 w-7 flex-none place-items-center rounded-lg text-xs ${row.tone === "mint" ? "bg-soft-green text-accent-dark" : row.tone === "sand" ? "bg-amber-50 text-amber-700" : "bg-orange-50 text-orange-700"}`}>{row.icon}</span><div className="grid flex-1 gap-0.5"><strong className="text-[9px] font-semibold text-slate-700">{row.name}</strong><small className="text-[8px] text-slate-400">{row.category}</small></div><b className={`text-[9px] ${row.amount.startsWith("+") ? "text-accent-dark" : "text-slate-600"}`}>{row.amount}</b></div>)}
               </div>
-              <div className="preview-footnote">Illustrative example · not your financial data</div>
+              <div className="mt-1 border-t border-line pt-2 text-center text-[8px] text-slate-400">Illustrative example · not your financial data</div>
             </div>
-            <div className="floating-note"><span>✿</span><div><strong>Small steps add up</strong><small>You’re doing just fine.</small></div></div>
+            <div className="absolute -bottom-1 right-0 z-20 flex -rotate-2 items-center gap-2.5 rounded-xl bg-white px-4 py-3 shadow-lg"><span className="grid h-8 w-8 place-items-center rounded-full bg-soft-green text-lg text-accent-dark">✿</span><div className="grid gap-0.5"><strong className="text-[9px] text-slate-700">Small steps add up</strong><small className="text-[8px] text-muted">You’re doing just fine.</small></div></div>
           </div>
         </section>
 
-        <section className="ticker" aria-label="PocketFlow benefits"><span>LESS GUESSING</span><i>✳</i><span>MORE UNDERSTANDING</span><i>✳</i><span>YOUR PACE, YOUR PLAN</span><i>✳</i><span>ALWAYS YOURS</span></section>
+        <section className="flex min-h-12 items-center justify-center gap-3 border-y border-line px-2 text-[7px] font-bold tracking-wide text-slate-500 md:min-h-14 md:justify-between md:px-8 md:text-[9px] md:tracking-[.13em]" aria-label="PocketFlow benefits"><span>LESS GUESSING</span><i className="text-sm not-italic text-accent">✳</i><span>MORE UNDERSTANDING</span><i className="text-sm not-italic text-accent">✳</i><span className="hidden md:inline">YOUR PACE, YOUR PLAN</span><i className="hidden text-sm not-italic text-accent md:inline">✳</i><span className="hidden md:inline">ALWAYS YOURS</span></section>
 
-        <section className="features-section section-wrap" id="features">
-          <div className="section-heading">
-            <div className="eyebrow">A calmer kind of money tool</div>
-            <h2>Everything you need.<br /><em>Nothing you don’t.</em></h2>
-            <p>Money can feel complicated. PocketFlow keeps the useful bits simple, so you can focus on what matters to you.</p>
+        <section className="mx-auto w-full max-w-5xl px-6 py-16 md:py-24" id="features">
+          <div className="mb-10 max-w-xl">
+            <div className="text-[10px] font-bold uppercase tracking-[.15em] text-accent-dark">A calmer kind of money tool</div>
+            <h2 className="my-3 text-4xl font-semibold leading-tight tracking-[-.05em] md:text-[2.7rem]">Everything you need.<br /><em className="not-italic text-accent-dark">Nothing you don’t.</em></h2>
+            <p className="max-w-md text-sm leading-7 text-muted">Money can feel complicated. PocketFlow keeps the useful bits simple, so you can focus on what matters to you.</p>
           </div>
-          <div className="feature-grid">{features.map(([icon, title, body], i) => <article className={`feature-card feature-${i + 1}`} key={title}><span className="feature-icon">{icon}</span><h3>{title}</h3><p>{body}</p></article>)}</div>
+          <div className="grid grid-cols-2 gap-2.5 md:grid-cols-6 md:gap-4">{features.map(([icon, title, body], i) => <article className={`min-h-44 rounded-2xl border border-line bg-white p-4 transition duration-200 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-lg md:col-span-2 md:min-h-48 md:p-6 ${i === 3 ? "md:col-start-2" : ""} ${i === 4 ? "col-span-2 md:col-span-2" : ""}`} key={title}><span className="grid h-9 w-9 place-items-center rounded-xl bg-soft-green text-lg text-accent-dark">{icon}</span><h3 className="mb-2 mt-4 text-sm font-semibold tracking-tight text-slate-800">{title}</h3><p className="mb-0 max-w-60 text-xs leading-5 text-muted">{body}</p></article>)}</div>
         </section>
 
-        <section className="steps-section" id="how-it-works">
-          <div className="steps-inner">
-            <div className="eyebrow">A few little steps</div>
-            <h2>Make room for <em>what matters.</em></h2>
-            <div className="steps-grid">
-              <article>
-                <img className="step-image" src={budgetingAtHome} alt="A woman checking her phone while seated at home" loading="lazy" />
-                <div className="step-copy"><span className="step-number">01</span><span className="step-icon">↗</span><h3>Add what comes in & goes out</h3><p>Log transactions as they happen, or catch up whenever you like.</p></div>
+        <section className="bg-white px-5 py-14 md:px-6 md:py-20" id="how-it-works">
+          <div className="mx-auto max-w-5xl">
+            <div className="text-[10px] font-bold uppercase tracking-[.15em] text-accent-dark">A few little steps</div>
+            <h2 className="mb-10 mt-3 text-4xl font-semibold leading-tight tracking-[-.05em] md:text-[2.7rem]">Make room for <em className="not-italic text-accent-dark">what matters.</em></h2>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-10">
+              <article className="relative overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
+                <img className="h-40 w-full object-cover" src={budgetingAtHome} alt="A woman checking her phone while seated at home" loading="lazy" />
+                <div className="min-h-44 p-5"><span className="text-[10px] font-bold tracking-widest text-slate-400">01</span><span className="float-right text-xl text-blue">↗</span><h3 className="mb-2 mt-4 text-base font-semibold tracking-tight text-slate-800 md:mt-7">Add what comes in & goes out</h3><p className="mb-0 max-w-64 text-xs leading-6 text-muted">Log transactions as they happen, or catch up whenever you like.</p></div>
               </article>
-              <article>
-                <img className="step-image" src={planOnTheGo} alt="People navigating a busy city street" loading="lazy" />
-                <div className="step-copy"><span className="step-number">02</span><span className="step-icon">◎</span><h3>Choose your monthly limits</h3><p>Set a budget for the categories that matter to your life.</p></div>
+              <article className="relative overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
+                <img className="h-40 w-full object-cover" src={planOnTheGo} alt="People navigating a busy city street" loading="lazy" />
+                <div className="min-h-44 p-5"><span className="text-[10px] font-bold tracking-widest text-slate-400">02</span><span className="float-right text-xl text-blue">◎</span><h3 className="mb-2 mt-4 text-base font-semibold tracking-tight text-slate-800 md:mt-7">Choose your monthly limits</h3><p className="mb-0 max-w-64 text-xs leading-6 text-muted">Set a budget for the categories that matter to your life.</p></div>
               </article>
-              <article>
-                <img className="step-image" src={checkInOnTheGo} alt="A delivery worker checking his phone during the day" loading="lazy" />
-                <div className="step-copy"><span className="step-number">03</span><span className="step-icon">⌁</span><h3>See how things are going</h3><p>Check in with simple summaries that help you find your own rhythm.</p></div>
+              <article className="relative overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
+                <img className="h-40 w-full object-cover" src={checkInOnTheGo} alt="A delivery worker checking his phone during the day" loading="lazy" />
+                <div className="min-h-44 p-5"><span className="text-[10px] font-bold tracking-widest text-slate-400">03</span><span className="float-right text-xl text-blue">⌁</span><h3 className="mb-2 mt-4 text-base font-semibold tracking-tight text-slate-800 md:mt-7">See how things are going</h3><p className="mb-0 max-w-64 text-xs leading-6 text-muted">Check in with simple summaries that help you find your own rhythm.</p></div>
               </article>
             </div>
           </div>
         </section>
 
-        <section className="story-section section-wrap" aria-labelledby="money-conversations-title">
-          <div className="story-photo-wrap">
-            <img className="story-photo" src={householdBudgetPlanning} alt="A couple reviewing household finances together at home" loading="lazy" />
-            <div className="story-image-tag"><span aria-hidden="true">✦</span> A clearer view, together</div>
+        <section className="mx-auto my-12 grid w-full max-w-5xl grid-cols-1 items-center gap-7 px-6 md:my-20 md:grid-cols-2 md:gap-12" aria-labelledby="money-conversations-title">
+          <div className="relative overflow-hidden rounded-3xl border border-line bg-white shadow-xl">
+            <img className="aspect-[4/3] w-full object-cover" src={householdBudgetPlanning} alt="A couple reviewing household finances together at home" loading="lazy" />
+            <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2.5 text-[10px] font-semibold text-slate-700 shadow-lg"><span aria-hidden="true" className="text-accent">✦</span> A clearer view, together</div>
           </div>
-          <div className="story-copy">
-            <div className="eyebrow">For the everyday money talks</div>
-            <h2 id="money-conversations-title">A clearer picture makes room for better conversations.</h2>
-            <p>Whether you’re checking in solo or planning together, PocketFlow turns everyday spending into a simple place to start.</p>
-            <div className="story-points"><span>✓ No account needed</span><span>✓ Your finances stay in this browser</span></div>
-            <button className="button button-green" onClick={onOpenDashboard}>Take a closer look <span aria-hidden="true">→</span></button>
+          <div>
+            <div className="text-[10px] font-bold uppercase tracking-[.15em] text-accent-dark">For the everyday money talks</div>
+            <h2 id="money-conversations-title" className="mb-4 mt-4 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">A clearer picture makes room for better conversations.</h2>
+            <p className="mb-5 max-w-lg text-sm leading-7 text-muted">Whether you’re checking in solo or planning together, PocketFlow turns everyday spending into a simple place to start.</p>
+            <div className="mb-6 grid gap-2 text-xs font-medium text-slate-600"><span>✓ No account needed</span><span>✓ Your finances stay in this browser</span></div>
+            <button className="inline-flex items-center gap-3 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-accent-dark" onClick={onOpenDashboard}>Take a closer look <span aria-hidden="true">→</span></button>
           </div>
         </section>
 
-        <section className="privacy-section section-wrap">
-          <div className="privacy-icon">⌂</div>
-          <div><div className="eyebrow">Private by nature</div><h2>Your money story is <em>yours alone.</em></h2><p>No account to create, no backend, and no data leaving your device. PocketFlow saves your transactions and budgets in this browser’s local storage. Clear it any time.</p></div>
-          <span className="privacy-stamp">LOCAL<br />BY DESIGN</span>
+        <section className="mx-auto grid w-full max-w-5xl grid-cols-[48px_1fr] items-center gap-4 px-6 py-14 md:min-h-80 md:grid-cols-[80px_1fr_100px] md:gap-6 md:py-16">
+          <div className="grid h-12 w-12 place-items-center rounded-xl bg-soft-blue text-xl text-blue md:h-14 md:w-14 md:rounded-2xl md:text-2xl">⌂</div>
+          <div><div className="text-[10px] font-bold uppercase tracking-[.15em] text-accent-dark">Private by nature</div><h2 className="my-3 text-3xl font-semibold leading-tight tracking-[-.05em]">Your money story is <em className="not-italic text-accent-dark">yours alone.</em></h2><p className="mb-0 max-w-xl text-[11px] leading-6 text-muted md:text-xs">No account to create, no backend, and no data leaving your device. PocketFlow saves your transactions and budgets in this browser’s local storage. Clear it any time.</p></div>
+          <span className="hidden h-24 w-24 rotate-6 place-items-center rounded-full border border-blue-200 text-center text-[9px] leading-4 tracking-widest text-blue-700 md:grid">LOCAL<br />BY DESIGN</span>
         </section>
 
-        <section className="closing-cta">
-          <div className="closing-spark">✳</div>
-          <div className="eyebrow">Start wherever you are</div>
-          <h2>A clearer picture<br />is just a <em>small step away.</em></h2>
-          <p>Free to use, easy to come back to, and always on your side.</p>
-          <button className="button button-dark" onClick={onOpenDashboard}>Open your dashboard <span aria-hidden="true">→</span></button>
+        <section className="bg-sky-50 px-5 py-14 text-center md:px-6 md:py-16">
+          <div className="mb-3 text-lg text-blue">✳</div>
+          <div className="text-[10px] font-bold uppercase tracking-[.15em] text-accent-dark">Start wherever you are</div>
+          <h2 className="my-3 text-4xl font-semibold leading-tight tracking-[-.05em] md:text-[2.7rem]">A clearer picture<br />is just a <em className="not-italic text-accent-dark">small step away.</em></h2>
+          <p className="mb-6 text-xs text-muted">Free to use, easy to come back to, and always on your side.</p>
+          <button className="inline-flex items-center gap-3 rounded-full bg-ink px-5 py-3 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:bg-slate-700" onClick={onOpenDashboard}>Open your dashboard <span aria-hidden="true">→</span></button>
         </section>
       </main>
-      <footer className="site-footer"><a className="brand" href="#top"><span className="brand-mark">p</span><span>Pocket<span className="brand-light">Flow</span></span></a><span>Made for a little more peace of mind.</span><span>Private by design · © {new Date().getFullYear()} PocketFlow</span></footer>
+      <footer className="mx-auto flex min-h-20 w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-4 text-[8px] text-slate-400 md:flex-nowrap md:px-6 md:text-[10px]"><a className="inline-flex items-center gap-2 text-base font-bold text-ink" href="#top"><span className="grid h-7 w-7 place-items-center rounded-xl rounded-bl-sm bg-gradient-to-br from-accent to-blue font-serif text-lg font-bold italic text-white">p</span><span>Pocket<span className="font-normal text-muted">Flow</span></span></a><span className="hidden md:inline">Made for a little more peace of mind.</span><span>Private by design · © {new Date().getFullYear()} PocketFlow</span></footer>
     </div>
   )
 }
