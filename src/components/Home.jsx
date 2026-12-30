@@ -21,9 +21,9 @@ export default function Home({ onOpenDashboard }) {
   return (
     <div className="min-h-screen overflow-hidden bg-canvas text-ink">
       <header className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-5 md:px-6">
-        <a className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight" href="#top" aria-label="PocketFlow home">
-          <span className="grid h-8 w-8 place-items-center rounded-xl rounded-bl-sm bg-gradient-to-br from-accent to-blue font-serif text-xl font-bold italic text-white shadow-sm">p</span>
-          <span>Pocket<span className="font-normal text-muted">Flow</span></span>
+        <a className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight" href="#top" aria-label="SakFlow home">
+          <span className="grid h-8 w-8 place-items-center rounded-xl rounded-bl-sm bg-gradient-to-br from-accent to-blue font-serif text-xl font-bold italic text-white shadow-sm">s</span>
+          <span>Sak<span className="font-normal text-muted">Flow</span></span>
         </a>
         <nav className="hidden items-center gap-1 text-sm text-muted md:flex" aria-label="Main navigation">
           <a className="rounded-full px-4 py-2 transition hover:bg-white hover:text-accent-dark" href="#features">Features</a>
@@ -46,7 +46,7 @@ export default function Home({ onOpenDashboard }) {
           </div>
           <div className="relative flex min-h-0 items-center justify-center px-2 py-8 md:min-h-[500px] md:px-0 md:py-0" aria-label="Illustrative dashboard preview, not personal data">
             <div className="absolute h-4/5 w-[95%] rounded-full bg-sky-100/70 md:h-96 md:w-96" />
-            <div className="relative z-10 w-full max-w-lg rounded-2xl border border-line bg-white p-4 shadow-xl shadow-slate-900/10 md:rotate-1 md:p-6">
+            <div className="relative z-10 w-full max-w-lg rounded-2xl border border-line bg-white p-4 shadow-xl shadow-slate-900/10 md:p-6">
               <div className="flex items-start justify-between">
                 <div><div className="text-[9px] font-bold tracking-[.13em] text-slate-400">YOUR SNAPSHOT <span className="px-1 text-accent">·</span> NOV 2026</div><h2 className="mb-0 mt-2.5 text-2xl font-semibold leading-tight tracking-tight">A good month<br />is taking shape.</h2></div>
                 <div className="mt-1 rounded-full bg-soft-green px-2 py-1.5 text-[8px] font-semibold text-accent-dark md:px-3 md:py-2 md:text-[9px]">✦ Looking steady</div>
@@ -70,13 +70,13 @@ export default function Home({ onOpenDashboard }) {
           </div>
         </section>
 
-        <section className="flex min-h-12 items-center justify-center gap-3 border-y border-line px-2 text-[7px] font-bold tracking-wide text-slate-500 md:min-h-14 md:justify-between md:px-8 md:text-[9px] md:tracking-[.13em]" aria-label="PocketFlow benefits"><span>LESS GUESSING</span><i className="text-sm not-italic text-accent">✳</i><span>MORE UNDERSTANDING</span><i className="text-sm not-italic text-accent">✳</i><span className="hidden md:inline">YOUR PACE, YOUR PLAN</span><i className="hidden text-sm not-italic text-accent md:inline">✳</i><span className="hidden md:inline">ALWAYS YOURS</span></section>
+        <section className="flex min-h-12 items-center justify-center gap-3 border-y border-line px-2 text-[7px] font-bold tracking-wide text-slate-500 md:min-h-14 md:justify-between md:px-8 md:text-[9px] md:tracking-[.13em]" aria-label="SakFlow benefits"><span>LESS GUESSING</span><i className="text-sm not-italic text-accent">✳</i><span>MORE UNDERSTANDING</span><i className="text-sm not-italic text-accent">✳</i><span className="hidden md:inline">YOUR PACE, YOUR PLAN</span><i className="hidden text-sm not-italic text-accent md:inline">✳</i><span className="hidden md:inline">ALWAYS YOURS</span></section>
 
         <section className="mx-auto w-full max-w-5xl px-6 py-16 md:py-24" id="features">
           <div className="mb-10 max-w-xl">
             <div className="text-[10px] font-bold uppercase tracking-[.15em] text-accent-dark">A calmer kind of money tool</div>
             <h2 className="my-3 text-4xl font-semibold leading-tight tracking-[-.05em] md:text-[2.7rem]">Everything you need.<br /><em className="not-italic text-accent-dark">Nothing you don’t.</em></h2>
-            <p className="max-w-md text-sm leading-7 text-muted">Money can feel complicated. PocketFlow keeps the useful bits simple, so you can focus on what matters to you.</p>
+            <p className="max-w-md text-sm leading-7 text-muted">Money can feel complicated. SakFlow keeps the useful bits simple, so you can focus on what matters to you.</p>
           </div>
           <div className="grid grid-cols-2 gap-2.5 md:grid-cols-6 md:gap-4">{features.map(([icon, title, body], i) => <article className={`min-h-44 rounded-2xl border border-line bg-white p-4 transition duration-200 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-lg md:col-span-2 md:min-h-48 md:p-6 ${i === 3 ? "md:col-start-2" : ""} ${i === 4 ? "col-span-2 md:col-span-2" : ""}`} key={title}><span className="grid h-9 w-9 place-items-center rounded-xl bg-soft-green text-lg text-accent-dark">{icon}</span><h3 className="mb-2 mt-4 text-sm font-semibold tracking-tight text-slate-800">{title}</h3><p className="mb-0 max-w-60 text-xs leading-5 text-muted">{body}</p></article>)}</div>
         </section>
@@ -110,7 +110,7 @@ export default function Home({ onOpenDashboard }) {
           <div>
             <div className="text-[10px] font-bold uppercase tracking-[.15em] text-accent-dark">For the everyday money talks</div>
             <h2 id="money-conversations-title" className="mb-4 mt-4 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">A clearer picture makes room for better conversations.</h2>
-            <p className="mb-5 max-w-lg text-sm leading-7 text-muted">Whether you’re checking in solo or planning together, PocketFlow turns everyday spending into a simple place to start.</p>
+            <p className="mb-5 max-w-lg text-sm leading-7 text-muted">Whether you’re checking in solo or planning together, SakFlow turns everyday spending into a simple place to start.</p>
             <div className="mb-6 grid gap-2 text-xs font-medium text-slate-600"><span>✓ No account needed</span><span>✓ Your finances stay in this browser</span></div>
             <button className="inline-flex items-center gap-3 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-accent-dark" onClick={onOpenDashboard}>Take a closer look <span aria-hidden="true">→</span></button>
           </div>
@@ -118,7 +118,7 @@ export default function Home({ onOpenDashboard }) {
 
         <section className="mx-auto grid w-full max-w-5xl grid-cols-[48px_1fr] items-center gap-4 px-6 py-14 md:min-h-80 md:grid-cols-[80px_1fr_100px] md:gap-6 md:py-16">
           <div className="grid h-12 w-12 place-items-center rounded-xl bg-soft-blue text-xl text-blue md:h-14 md:w-14 md:rounded-2xl md:text-2xl">⌂</div>
-          <div><div className="text-[10px] font-bold uppercase tracking-[.15em] text-accent-dark">Private by nature</div><h2 className="my-3 text-3xl font-semibold leading-tight tracking-[-.05em]">Your money story is <em className="not-italic text-accent-dark">yours alone.</em></h2><p className="mb-0 max-w-xl text-[11px] leading-6 text-muted md:text-xs">No account to create, no backend, and no data leaving your device. PocketFlow saves your transactions and budgets in this browser’s local storage. Clear it any time.</p></div>
+          <div><div className="text-[10px] font-bold uppercase tracking-[.15em] text-accent-dark">Private by nature</div><h2 className="my-3 text-3xl font-semibold leading-tight tracking-[-.05em]">Your money story is <em className="not-italic text-accent-dark">yours alone.</em></h2><p className="mb-0 max-w-xl text-[11px] leading-6 text-muted md:text-xs">No account to create, no backend, and no data leaving your device. SakFlow saves your transactions and budgets in this browser’s local storage. Clear it any time.</p></div>
           <span className="hidden h-24 w-24 rotate-6 place-items-center rounded-full border border-blue-200 text-center text-[9px] leading-4 tracking-widest text-blue-700 md:grid">LOCAL<br />BY DESIGN</span>
         </section>
 
@@ -130,7 +130,7 @@ export default function Home({ onOpenDashboard }) {
           <button className="inline-flex items-center gap-3 rounded-full bg-ink px-5 py-3 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:bg-slate-700" onClick={onOpenDashboard}>Open your dashboard <span aria-hidden="true">→</span></button>
         </section>
       </main>
-      <footer className="mx-auto flex min-h-20 w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-4 text-[8px] text-slate-400 md:flex-nowrap md:px-6 md:text-[10px]"><a className="inline-flex items-center gap-2 text-base font-bold text-ink" href="#top"><span className="grid h-7 w-7 place-items-center rounded-xl rounded-bl-sm bg-gradient-to-br from-accent to-blue font-serif text-lg font-bold italic text-white">p</span><span>Pocket<span className="font-normal text-muted">Flow</span></span></a><span className="hidden md:inline">Made for a little more peace of mind.</span><span>Private by design · © {new Date().getFullYear()} PocketFlow</span></footer>
+      <footer className="mx-auto flex min-h-20 w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-4 text-[8px] text-slate-400 md:flex-nowrap md:px-6 md:text-[10px]"><a className="inline-flex items-center gap-2 text-base font-bold text-ink" href="#top"><span className="grid h-7 w-7 place-items-center rounded-xl rounded-bl-sm bg-gradient-to-br from-accent to-blue font-serif text-lg font-bold italic text-white">s</span><span>Sak<span className="font-normal text-muted">Flow</span></span></a><span className="hidden md:inline">Made for a little more peace of mind.</span><span>Private by design · © {new Date().getFullYear()} SakFlow</span></footer>
     </div>
   )
 }
