@@ -44,9 +44,13 @@ function App() {
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
-  return page === "dashboard"
-    ? <Dashboard transactions={transactions} setTransactions={updateTransactions} budgets={budgets} setBudgets={updateBudgets} onHome={() => navigate("home")} onClear={clearLocalData} storageError={storageError} />
-    : <Home onOpenDashboard={() => navigate("dashboard")} />
+  return (
+    <div className="min-h-screen min-w-[320px] scroll-smooth bg-canvas font-sans text-ink antialiased [&_*]:box-border [&_a]:no-underline [&_button]:cursor-pointer [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-accent [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-accent [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-offset-2 [&_input:focus-visible]:outline-accent [&_select:focus-visible]:outline-2 [&_select:focus-visible]:outline-offset-2 [&_select:focus-visible]:outline-accent">
+      {page === "dashboard"
+        ? <Dashboard transactions={transactions} setTransactions={updateTransactions} budgets={budgets} setBudgets={updateBudgets} onHome={() => navigate("home")} onClear={clearLocalData} storageError={storageError} />
+        : <Home onOpenDashboard={() => navigate("dashboard")} />}
+    </div>
+  )
 }
 
 export default App
