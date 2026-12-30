@@ -27,7 +27,7 @@ function Modal({ title, onClose, children }) {
     <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/50 p-5 backdrop-blur-sm" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
       <section className="max-h-[92vh] w-full max-w-md overflow-auto rounded-2xl bg-white p-6 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div className="mb-5 flex items-center justify-between">
-          <div><span className="text-[9px] font-bold uppercase tracking-[.15em] text-accent-dark">PocketFlow</span><h2 id="modal-title" className="mb-0 mt-1 text-2xl font-semibold tracking-tight">{title}</h2></div>
+          <div><span className="text-[9px] font-bold uppercase tracking-[.15em] text-accent-dark">SakFlow</span><h2 id="modal-title" className="mb-0 mt-1 text-2xl font-semibold tracking-tight">{title}</h2></div>
           <button className="grid h-8 w-8 place-items-center rounded-lg border-0 bg-slate-100 text-lg text-slate-500" onClick={onClose} aria-label="Close dialog">×</button>
         </div>
         {children}
@@ -159,8 +159,8 @@ export default function Dashboard({ transactions, setTransactions, budgets, setB
     }
   }
   function clearData() {
-    if (window.confirm("Clear all PocketFlow transactions and budgets saved in this browser? This can’t be undone.")) {
-      onClear(); setNotice("All local PocketFlow data has been cleared.")
+    if (window.confirm("Clear all SakFlow transactions and budgets saved in this browser? This can’t be undone.")) {
+      onClear(); setNotice("All local SakFlow data has been cleared.")
     }
   }
   const nav = [["Dashboard", "⌂"], ["Transactions", "↗"], ["Budgets", "◎"]]
@@ -168,7 +168,7 @@ export default function Dashboard({ transactions, setTransactions, budgets, setB
 
   return <div className="relative flex min-h-screen flex-col bg-canvas text-ink md:block">
     <aside className="sticky top-0 z-20 flex h-auto w-full flex-wrap items-center border-b border-line bg-white px-0 py-0 md:h-[68px] md:flex-nowrap md:gap-8 md:px-8">
-      <a className="hidden shrink-0 items-center gap-2.5 text-lg font-bold md:flex" href="#" onClick={(event) => { event.preventDefault(); onHome() }}><span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-accent to-blue font-serif text-xl text-white">p</span>Pocket<span className="font-normal text-muted">Flow</span></a>
+      <a className="hidden shrink-0 items-center gap-2.5 text-lg font-bold md:flex" href="#" onClick={(event) => { event.preventDefault(); onHome() }}><span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-accent to-blue font-serif text-xl text-white">s</span>Sak<span className="font-normal text-muted">Flow</span></a>
       <nav className="flex w-full gap-1 overflow-x-auto px-3 py-2 md:w-auto md:px-0" aria-label="Dashboard navigation">{nav.map(([name, icon]) => <button key={name} onClick={() => setSection(name)} className={`relative flex shrink-0 items-center gap-2 rounded-lg border-0 px-3 py-2 text-[10px] font-medium transition md:px-4 md:py-2.5 md:text-xs ${section === name ? "bg-accent text-white shadow-sm hover:bg-accent-dark" : "bg-transparent text-slate-500 hover:bg-slate-50 hover:text-accent-dark"}`}><Icon>{icon}</Icon>{name}{name === "Transactions" && transactions.length > 0 && <span className="hidden min-w-5 rounded-full bg-white/20 px-1.5 py-0.5 text-center text-[9px] md:inline">{transactions.length}</span>}</button>)}</nav>
       <div className="ml-auto hidden items-center gap-2 md:flex">
         <button className="rounded-lg border-0 bg-transparent px-2.5 py-2 text-[10px] text-slate-400 hover:bg-red-50 hover:text-warn" onClick={clearData}>Clear all local data</button>
@@ -178,8 +178,9 @@ export default function Dashboard({ transactions, setTransactions, budgets, setB
 
     <main className="min-w-0 flex-1">
       <header className="mx-auto flex h-[58px] max-w-7xl items-center gap-4 border-b border-line bg-white px-4 md:h-[66px] md:px-8">
-        <div className="block md:hidden"><a className="inline-flex items-center gap-2 text-base font-bold" href="#" onClick={(event) => { event.preventDefault(); onHome() }}><span className="grid h-6 w-6 place-items-center rounded-lg bg-gradient-to-br from-accent to-blue font-serif text-base text-white">p</span>Pocket<span className="font-normal text-muted">Flow</span></a></div>
+        <div className="block md:hidden"><a className="inline-flex items-center gap-2 text-base font-bold" href="#" onClick={(event) => { event.preventDefault(); onHome() }}><span className="grid h-6 w-6 place-items-center rounded-lg bg-gradient-to-br from-accent to-blue font-serif text-base text-white">s</span>Sak<span className="font-normal text-muted">Flow</span></a></div>
         <div className="flex-1" />
+        <button className="inline-flex shrink-0 items-center rounded-lg border border-line bg-white px-2.5 py-2 text-[10px] font-semibold text-slate-600 transition hover:bg-soft-blue hover:text-blue md:hidden" onClick={onHome} aria-label="Go back to homepage">← Home</button>
         <span className="hidden items-center gap-2 text-[10px] text-slate-500 md:inline-flex"><i className="block h-2 w-2 rounded-full bg-accent ring-4 ring-emerald-50" /> Local & private</span>
         <button className={buttonGreen} onClick={() => setTransactionModal({})}>＋ Add transaction</button>
       </header>
