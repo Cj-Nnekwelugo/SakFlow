@@ -4,6 +4,17 @@ SakFlow is a friendly, frontend-only personal finance tracker built with React, 
 
 Transactions and budgets are stored in the browser's local storage on this device. Use **Clear all local data** in the dashboard to remove them. Browser storage can be cleared separately through the browser's settings.
 
+## Tech stack
+
+- **React 19** - component-based user interface
+- **Vite 8** - development server and production bundling
+- **JavaScript (ES modules)** - application logic
+- **Tailwind CSS 4** - utility-first styling
+- **Motion** - interface animations
+- **Font Awesome** - interface icons
+- **Browser Local Storage** - local transaction and budget persistence
+- **ESLint** - code quality and linting
+
 ## Run locally
 
 Requirements: Node.js and npm.
