@@ -3,6 +3,7 @@ import {
   budgetProgress, categoryTotals, currency, EXPENSE_CATEGORIES, formatMonth,
   INCOME_CATEGORIES, monthTotals,
 } from "../utils/finance"
+import sakflowLogo from "../assets/sakflow-logo.PNG"
 
 const today = () => {
   const date = new Date()
@@ -168,7 +169,7 @@ export default function Dashboard({ transactions, setTransactions, budgets, setB
 
   return <div className="relative flex min-h-screen flex-col bg-canvas text-ink md:block">
     <aside className="sticky top-0 z-20 flex h-auto w-full flex-wrap items-center border-b border-line bg-white px-0 py-0 md:h-[68px] md:flex-nowrap md:gap-8 md:px-8">
-      <a className="hidden shrink-0 items-center gap-2.5 text-lg font-bold md:flex" href="#" onClick={(event) => { event.preventDefault(); onHome() }}><span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-accent to-blue font-serif text-xl text-white">s</span>Sak<span className="font-normal text-muted">Flow</span></a>
+      <a className="hidden shrink-0 items-center gap-2.5 text-lg font-bold md:flex" href="#" onClick={(event) => { event.preventDefault(); onHome() }}><img className="h-8 w-8 object-contain" src={sakflowLogo} alt="" /><span>Sak<span className="font-normal text-muted">Flow</span></span></a>
       <nav className="flex w-full gap-1 overflow-x-auto px-3 py-2 md:w-auto md:px-0" aria-label="Dashboard navigation">{nav.map(([name, icon]) => <button key={name} onClick={() => setSection(name)} className={`relative flex shrink-0 items-center gap-2 rounded-lg border-0 px-3 py-2 text-[10px] font-medium transition md:px-4 md:py-2.5 md:text-xs ${section === name ? "bg-accent text-white shadow-sm hover:bg-accent-dark" : "bg-transparent text-slate-500 hover:bg-slate-50 hover:text-accent-dark"}`}><Icon>{icon}</Icon>{name}{name === "Transactions" && transactions.length > 0 && <span className="hidden min-w-5 rounded-full bg-white/20 px-1.5 py-0.5 text-center text-[9px] md:inline">{transactions.length}</span>}</button>)}</nav>
       <div className="ml-auto hidden items-center gap-2 md:flex">
         <button className="rounded-lg border-0 bg-transparent px-2.5 py-2 text-[10px] text-slate-400 hover:bg-red-50 hover:text-warn" onClick={clearData}>Clear all local data</button>
@@ -178,7 +179,7 @@ export default function Dashboard({ transactions, setTransactions, budgets, setB
 
     <main className="min-w-0 flex-1">
       <header className="mx-auto flex h-[58px] max-w-7xl items-center gap-4 border-b border-line bg-white px-4 md:h-[66px] md:px-8">
-        <div className="block md:hidden"><a className="inline-flex items-center gap-2 text-base font-bold" href="#" onClick={(event) => { event.preventDefault(); onHome() }}><span className="grid h-6 w-6 place-items-center rounded-lg bg-gradient-to-br from-accent to-blue font-serif text-base text-white">s</span>Sak<span className="font-normal text-muted">Flow</span></a></div>
+        <div className="block md:hidden"><a className="inline-flex items-center gap-2 text-base font-bold" href="#" onClick={(event) => { event.preventDefault(); onHome() }}><img className="h-6 w-6 object-contain" src={sakflowLogo} alt="" /><span>Sak<span className="font-normal text-muted">Flow</span></span></a></div>
         <div className="flex-1" />
         <button className="inline-flex shrink-0 items-center rounded-lg border border-line bg-white px-2.5 py-2 text-[10px] font-semibold text-slate-600 transition hover:bg-soft-blue hover:text-blue md:hidden" onClick={onHome} aria-label="Go back to homepage">← Home</button>
         <span className="hidden items-center gap-2 text-[10px] text-slate-500 md:inline-flex"><i className="block h-2 w-2 rounded-full bg-accent ring-4 ring-emerald-50" /> Local & private</span>
