@@ -28,3 +28,7 @@ npm run preview
 - Create, edit, and remove monthly category budgets with spending progress.
 - Local storage validation for missing, malformed, or incompatible saved data.
 - Responsive layouts and keyboard-accessible form controls.
+
+## Author
+
+Nnekwelugo Chijioke · [Portfolio](https://cjnnekwelugo.vercel.app/)
