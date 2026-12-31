@@ -2,6 +2,7 @@ import budgetingAtHome from "../assets/budget-check-in-at-home.jpg"
 import planOnTheGo from "../assets/plan-on-the-go.jpg"
 import checkInOnTheGo from "../assets/check-in-on-the-go.jpg"
 import householdBudgetPlanning from "../assets/pexels-mikhail-nilov-7735784.jpg"
+import sakflowLogo from "../assets/sakflow-logo.PNG"
 
 const previewRows = [
   { icon: "◉", name: "Monthly paycheck", category: "Income", amount: "+$4,250", tone: "mint" },
@@ -19,10 +20,10 @@ const features = [
 
 export default function Home({ onOpenDashboard }) {
   return (
-    <div className="min-h-screen overflow-hidden bg-canvas text-ink">
-      <header className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-5 md:px-6">
+    <div className="min-h-screen overflow-x-clip bg-canvas text-ink">
+      <header className="sticky top-0 z-30 mx-auto flex h-20 w-full max-w-6xl items-center justify-between bg-canvas/80 px-5 backdrop-blur-md md:px-6">
         <a className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight" href="#top" aria-label="SakFlow home">
-          <span className="grid h-8 w-8 place-items-center rounded-xl rounded-bl-sm bg-gradient-to-br from-accent to-blue font-serif text-xl font-bold italic text-white shadow-sm">s</span>
+          <img className="h-8 w-8 object-contain" src={sakflowLogo} alt="" />
           <span>Sak<span className="font-normal text-muted">Flow</span></span>
         </a>
         <nav className="hidden items-center gap-1 text-sm text-muted md:flex" aria-label="Main navigation">
@@ -130,7 +131,7 @@ export default function Home({ onOpenDashboard }) {
           <button className="inline-flex items-center gap-3 rounded-full bg-ink px-5 py-3 text-xs font-semibold text-white transition hover:-translate-y-0.5 hover:bg-slate-700" onClick={onOpenDashboard}>Open your dashboard <span aria-hidden="true">→</span></button>
         </section>
       </main>
-      <footer className="mx-auto flex min-h-20 w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-4 text-[8px] text-slate-400 md:flex-nowrap md:px-6 md:text-[10px]"><a className="inline-flex items-center gap-2 text-base font-bold text-ink" href="#top"><span className="grid h-7 w-7 place-items-center rounded-xl rounded-bl-sm bg-gradient-to-br from-accent to-blue font-serif text-lg font-bold italic text-white">s</span><span>Sak<span className="font-normal text-muted">Flow</span></span></a><span className="hidden md:inline">Made for a little more peace of mind.</span><span>Private by design · © {new Date().getFullYear()} SakFlow</span></footer>
+      <footer className="mx-auto flex min-h-20 w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-4 text-[8px] text-slate-400 md:flex-nowrap md:px-6 md:text-[10px]"><a className="inline-flex items-center gap-2 text-base font-bold text-ink" href="#top"><img className="h-7 w-7 object-contain" src={sakflowLogo} alt="" /><span>Sak<span className="font-normal text-muted">Flow</span></span></a><span className="hidden md:inline">Made for a little more peace of mind.</span><span>Private by design · © {new Date().getFullYear()} SakFlow</span></footer>
     </div>
   )
 }
